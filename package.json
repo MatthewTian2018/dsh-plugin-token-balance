@@ -1,14 +1,14 @@
 {
-  "name": "dsh-plugin-deepseek-balance",
-  "version": "0.4.0",
+  "name": "dsh-plugin-token-balance",
+  "version": "0.4.1",
   "private": false,
   "description": "DeepSeek 余额仪表盘：在 DSH 侧边栏查看余额、消耗速度与余额趋势",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MatthewTian2018/dsh-plugin-deepseek-balance.git"
+    "url": "git+https://github.com/MatthewTian2018/dsh-plugin-token-balance.git"
   },
-  "homepage": "https://github.com/MatthewTian2018/dsh-plugin-deepseek-balance#readme",
+  "homepage": "https://github.com/MatthewTian2018/dsh-plugin-token-balance#readme",
   "keywords": [
     "dsh",
     "dsh-plugin",

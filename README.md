@@ -1,4 +1,4 @@
-# dsh-plugin-deepseek-balance
+# dsh-plugin-token-balance
 
 多厂商 Token 余额仪表盘插件 —— 在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）左栏点「Token 余额」，按已接入的厂商/模型切换选项卡，查看该厂商的账户余额（若能查到）与 token 用量趋势。
 
@@ -26,7 +26,7 @@
 | `dsh-plugin` topic | 本仓库 GitHub Topics（`dsh-plugin`、`dsh`、`deepseek-harness`…） |
 | `dsh.bundle` 声明 | 根目录 `package.json` → `"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }` |
 | 插件模块（导出 `apply(ctx)`） | `lib/index.js`：`export const name`、`export const inject`、`export function apply(ctx)` |
-| 浏览器半边 | `lib/client.js`：`window.__ModuleLoader__.load({ id: 'dsh-plugin-deepseek-balance', … })` |
+| 浏览器半边 | `lib/client.js`：`window.__ModuleLoader__.load({ id: 'dsh-plugin-token-balance', … })` |
 | Token 用量模块 | `lib/token-usage.js`：读 `~/.dsh/sessions` 里多帧 zstd 会话日志，按天/周/月聚合 |
 | 模型目录模块 | `lib/model-catalog.js`：通过 `ctx.llm` 列出已接入的 provider 与模型，合并出「按模型」表 |
 
@@ -35,10 +35,10 @@
 安装就一行（桌面端把 `web` 换成 `desktop`）：
 
 ```bash
-dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-deepseek-balance
+dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-token-balance
 ```
 
-> ⚠️ **不要用裸包名安装本插件**：npm 上 `dsh-plugin-deepseek-balance` 是另一位作者（`fanlr`）发布的**同名不同项目**（`dsh-plugins/packages/balance`）。本插件目前没有、也不能用这个名字发到 npm，请按上面的 `github:` 形式或 tgz 安装。
+> ℹ️ 本插件原名 `dsh-plugin-deepseek-balance`，因该名字在 npm 上已被他人（`fanlr`）的同名不同项目占用，自 v0.4.1 起改名为 `dsh-plugin-token-balance`。旧名装过的请先 `dsh plugin --profile web remove dsh-plugin-deepseek-balance` 再按上面的命令重装；余额历史与预算（`~/.dsh/deepseek-balance/`）不受影响。
 
 ## 功能
 
@@ -78,49 +78,49 @@ dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-deepseek-balance
 ### 方式一：一行命令，从 GitHub 源码安装（推荐）
 
 ```bash
-dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-deepseek-balance
+dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-token-balance
 ```
 
 本包**没有 `prepare` / 构建脚本**（`lib/` 里就是可运行源码），所以 pnpm 不会向你索要 `allowBuilds` 授权，省掉这一步。生产环境建议锁 commit：
 
 ```bash
-dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-deepseek-balance#<sha>
+dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-token-balance#<sha>
 ```
 
 ### 方式二：发布包（tgz）
 
-从 [Releases](https://github.com/MatthewTian2018/dsh-plugin-deepseek-balance/releases/latest) 下载 `.tgz`：
+从 [Releases](https://github.com/MatthewTian2018/dsh-plugin-token-balance/releases/latest) 下载 `.tgz`：
 
 ```bash
-dsh plugin --profile web add ./dsh-plugin-deepseek-balance-0.1.2.tgz
+dsh plugin --profile web add ./dsh-plugin-token-balance-0.1.2.tgz
 ```
 
-装完的 profile `package.json` 会多出依赖，`dsh.profile.bundles` 末尾会追加 `dsh-plugin-deepseek-balance`：
+装完的 profile `package.json` 会多出依赖，`dsh.profile.bundles` 末尾会追加 `dsh-plugin-token-balance`：
 
 ```json
 {
-  "dependencies": { "dsh-plugin-deepseek-balance": "file:./dsh-plugin-deepseek-balance-0.1.2.tgz" },
-  "dsh": { "profile": { "bundles": ["@deepseek-ai/dsh-base", "…", "dsh-plugin-deepseek-balance"] } }
+  "dependencies": { "dsh-plugin-token-balance": "file:./dsh-plugin-token-balance-0.1.2.tgz" },
+  "dsh": { "profile": { "bundles": ["@deepseek-ai/dsh-base", "…", "dsh-plugin-token-balance"] } }
 }
 ```
 
 ### 方式三：本地目录（改代码用）
 
-图形界面：设置 → 插件 → 安装，填本地路径 `/path/to/dsh-plugin-deepseek-balance`。
+图形界面：设置 → 插件 → 安装，填本地路径 `/path/to/dsh-plugin-token-balance`。
 
 或手动：
 
 ```bash
-git clone https://github.com/MatthewTian2018/dsh-plugin-deepseek-balance.git
+git clone https://github.com/MatthewTian2018/dsh-plugin-token-balance.git
 cd ~/.dsh/profiles/desktop
-pnpm add link:/path/to/dsh-plugin-deepseek-balance   # link: 便于改代码即时生效
+pnpm add link:/path/to/dsh-plugin-token-balance   # link: 便于改代码即时生效
 ```
 
 再把包名加进该 profile `package.json` 的 `dsh.profile.bundles`：
 
 ```json
 {
-  "dsh": { "profile": { "bundles": ["dsh-plugin-deepseek-balance"] } }
+  "dsh": { "profile": { "bundles": ["dsh-plugin-token-balance"] } }
 }
 ```
 
@@ -129,16 +129,16 @@ pnpm add link:/path/to/dsh-plugin-deepseek-balance   # link: 便于改代码即�
 ### 卸载
 
 ```bash
-dsh plugin --profile web remove dsh-plugin-deepseek-balance
+dsh plugin --profile web remove dsh-plugin-token-balance
 ```
 
 ### 校验是否装好
 
 ```bash
-dsh --profile web --dump-config | grep -A2 '^# == dsh-plugin-deepseek-balance'
+dsh --profile web --dump-config | grep -A2 '^# == dsh-plugin-token-balance'
 ```
 
-应看到 `# == dsh-plugin-deepseek-balance` 层与 `- id: deepseek-balance` 行。
+应看到 `# == dsh-plugin-token-balance` 层与 `- id: deepseek-balance` 行。
 
 ## 配置
 
@@ -209,13 +209,13 @@ curl -s http://127.0.0.1:<port>/api/deepseek-balance/summary | head -c 400
 # 1. 改版本号（package.json）与 CHANGELOG.md
 # 2. 打包装进 dist/，先 dry-run 确认清单
 npm pack --dry-run
-npm run pack                                  # → dist/dsh-plugin-deepseek-balance-<version>.tgz
+npm run pack                                  # → dist/dsh-plugin-token-balance-<version>.tgz
 
 # 3. 推代码、打 tag、建 Release 并挂上 tgz
 git add -A && git commit -m "chore: release v<version>"
 git push origin main
 git tag v<version> && git push origin v<version>
-gh release create v<version> dist/dsh-plugin-deepseek-balance-<version>.tgz \
+gh release create v<version> dist/dsh-plugin-token-balance-<version>.tgz \
   --title "v<version>" --notes-file <(sed -n '/^## v<version>/,/^## v/p' CHANGELOG.md | head -n -1)
 ```
 
@@ -223,15 +223,13 @@ gh release create v<version> dist/dsh-plugin-deepseek-balance-<version>.tgz \
 
 ### 关于发布到 npm
 
-`package.json` 已去掉 `"private": true`，具备发布条件；但**包名 `dsh-plugin-deepseek-balance` 已被他人占用**（`fanlr` 的同名插件 v2.0.0），直接 `npm publish` 会 403。要走 npm 分发需要先换成带 scope 的名字，例如：
+包名 `dsh-plugin-token-balance` 在 npm 上可用（未被占用），登录后即可发布：
 
 ```bash
-npm pkg set name=@<your-scope>/dsh-plugin-deepseek-balance
+npm login
 npm publish --access public
-# 用户侧：dsh plugin --profile web add @<your-scope>/dsh-plugin-deepseek-balance
+# 用户侧：dsh plugin --profile web add dsh-plugin-token-balance
 ```
-
-换名前请同步更新本仓库 README 的安装命令与 profile 里的依赖名。
 
 ## License
 

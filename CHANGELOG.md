@@ -2,6 +2,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## v0.4.1
+
+项目改名：`dsh-plugin-deepseek-balance` → **`dsh-plugin-token-balance`**。旧名在 npm 上已被他人占用，无法发布；新名可直接 `npm publish`。
+
+### 变更
+
+- `package.json`：`name`、`repository`、`homepage` 改为新名；GitHub 仓库同步改名为 `MatthewTian2018/dsh-plugin-token-balance`（GitHub 会自动把旧地址重定向过来）。
+- Client：`__ModuleLoader__` 模块 id、样式表 id、`data-plugin` 标记改为新名。
+- `cordis.patch.yml`：bundle `name` 改为新名。
+- README：安装 / 卸载 / 校验命令改用新名；npm 同名警告改为改名说明；「关于发布到 npm」更新。
+
+### 未变
+
+- 插件实例 id `deepseek-balance`、左栏 / 主区 key、HTTP 路由 `/api/deepseek-balance/*`、localStorage 键、数据目录 `~/.dsh/deepseek-balance/` 均保持不变，历史采样与预算无需迁移。
+
+### 迁移
+
+- 用旧名装过的 profile：`dsh plugin --profile web remove dsh-plugin-deepseek-balance`，再 `dsh plugin --profile web add github:MatthewTian2018/dsh-plugin-token-balance`（或发布后用 npm 包名）。
+
 ## v0.4.0
 
 仪表盘从「设置 → Token 余额」搬到左栏：侧边栏多了「Token 余额」入口，点开是中央主区的一整页；设置面板里不再出现这一项。
